@@ -143,10 +143,10 @@ using namespace RooFit;
 	double left1, left2;
 	
 	if (xmax>(mean-alpha1*width)) left1 = n1invalpha1;
-	else left1 = leftpow * gbrmath::fast_pow(n1invalpha1 - alpha1 - thigh, 1. - n1);
+	else left1 = n1invalpha1 * gbrmath::fast_pow(n1invalpha1 / (n1invalpha1 - alpha1 - thigh), n1 - 1.);
 	
 	if (tmin<-1000.) left2 = 0.;
-	else left2 = leftpow * gbrmath::fast_pow(n1invalpha1 - alpha1 - tmin, 1. - n1);
+	else left2 = n1invalpha1 * gbrmath::fast_pow(n1invalpha1 / (n1invalpha1 - alpha1 - tmin), n1 - 1.);
 	
 	left = left0*(left1-left2);
 	
@@ -180,10 +180,10 @@ using namespace RooFit;
 	double right1, right2;
 	
 	if (xmin<(mean+alpha2*width)) right1 = n2invalpha2;
-	else right1 = rightpow * gbrmath::fast_pow(n2invalpha2 - alpha2 + tlow, 1. - n2);
+	else right1 = n2invalpha2 * gbrmath::fast_pow(n2invalpha2 / (n2invalpha2 - alpha2 + tlow), n2 - 1.);
 	
 	if (tmax>1000.) right2 = 0.;
-	else right2 = rightpow * gbrmath::fast_pow(n2invalpha2 - alpha2 + tmax, 1. - n2);
+	else right2 = n2invalpha2 * gbrmath::fast_pow(n2invalpha2 / (n2invalpha2 - alpha2 + tmax), n2 - 1.);
 	
 	right = right0*(right1-right2);	
 	
